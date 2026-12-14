@@ -1,22 +1,50 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>有氧知識挑戰</title><style>
 *{box-sizing:border-box}body{margin:0;padding:22px 14px;min-height:100vh;background:#e5f4e9;color:#173728;font:1.08rem/1.55 system-ui,sans-serif}main{max-width:560px;margin:4vh auto;background:white;padding:clamp(18px,5vw,36px);border-radius:24px;box-shadow:0 8px 30px #1233}h1{font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.2;margin-top:8px}button{display:block;width:100%;padding:13px 16px;min-height:48px;border:2px solid #cde1d4;background:#f6fbf7;border-radius:13px;font:inherit;color:inherit;text-align:left;margin:9px 0;cursor:pointer}button:focus-visible{outline:3px solid #875600;outline-offset:2px}button:disabled{color:inherit;cursor:default}button.good{background:#d6f5d9;border-color:#258140}button.bad{background:#ffe4e1;border-color:#b84c43}button.primary{background:#175739;border-color:#175739;color:white;text-align:center}progress{width:100%;accent-color:#23824e}#feedback{min-height:1.5em} .tag{font-weight:700;color:#17623d}
-</style><main><span class="tag">45 分鐘低衝擊有氧課</span><h1>有氧知識挑戰</h1><div id="panel"></div><p id="feedback" role="status"></p></main><script>
+</style><main><span class="tag">45 分鐘低衝擊有氧課</span><h1>有氧知識挑戰｜闖關版</h1><div id="panel"></div><p id="feedback" role="status"></p></main><script>
 const points=10;
-const questions=[["哪一個是這堂有氧課的正確順序？",["主運動 → 暖身 → 收操","暖身 → 主運動 → 收操","收操 → 主運動 → 暖身"],1,"先暖身，再增加活動量，最後慢慢降速。"],["規律做有氧運動有什麼好處？",["能改善心肺耐力","做一次就能永久增加體力","可以完全取代睡眠"],0,"規律的有氧運動有助於改善心肺耐力。"],["哪個動作適合當作暖身的第一步？",["全速跑","連續跳躍","輕鬆原地踏步"],2,"先用輕鬆的動作，讓呼吸和心跳逐漸加快。"],["哪種情況比較符合中等強度？",["能說話，但唱歌會有點困難","喘到說不出幾個字","呼吸和平常坐著一樣"],0,"可以用「說得出話、唱歌有點難」當作簡單的強度參考。"],["側踏併步時，怎麼做比較適合新手？",["步伐越大越好","小步踩穩，再加手部動作","一定要雙腳離地"],1,"先把腳步做穩，熟悉節奏後再加手。"],["主運動跟不上音樂時，可以怎麼做？",["硬跟速度","加大跨步追上大家","先回到原地踏步"],2,"原地踏步能讓你按自己的速度繼續活動。"],["主運動結束後，適合先做什麼？",["慢走，讓呼吸逐漸平穩","立刻做一輪快跳","馬上做大幅度拉筋"],0,"先降低速度，等呼吸逐漸平穩，再做輕柔伸展。"],["伸展時，哪一種感覺最合適？",["拉到明顯疼痛","微微拉緊，但不痛","反覆彈震才有效"],1,"伸展到微拉就好，保持自然呼吸，不要彈震。"],["運動時突然胸痛或頭暈，第一步該做什麼？",["繼續做完這一輪","加快腳步把不適甩掉","立刻停止並請旁人協助"],2,"不要硬撐；若胸痛持續或症狀嚴重，應立即尋求緊急醫療協助。"],["四個八拍連做兩次，共幾拍？",["32 拍","64 拍","80 拍"],1,"8 × 4 × 2 = 64 拍。"]];
+const questions=[["哪一個是這堂有氧課的正確順序？",["主運動 → 暖身 → 收操","暖身 → 主運動 → 收操","收操 → 主運動 → 暖身"],1,"先暖身，再增加活動量，最後慢慢降速。"],["規律做有氧運動有什麼好處？",["能改善心肺耐力","做一次就能永久增加體力","可以完全取代睡眠"],0,"規律的有氧運動有助於改善心肺耐力。"],["哪個動作適合當作暖身的第一步？",["全速跑","連續跳躍","輕鬆原地踏步"],2,"先用輕鬆的動作，讓呼吸和心跳逐漸加快。"],["哪種情況比較符合中等強度？",["能說話，但唱歌會有點困難","喘到說不出幾個字","呼吸和平常坐著一樣"],0,"可以用「說得出話、唱歌有點難」當作簡單的強度參考。"],["側踏併步時，怎麼做比較適合新手？",["步伐越大越好","小步踩穩，再加手部動作","一定要雙腳離地"],1,"先把腳步做穩，熟悉節奏後再加手。"],["主運動跟不上音樂時，可以怎麼做？",["硬跟速度","加大跨步追上大家","先回到原地踏步"],2,"原地踏步能讓你按自己的速度繼續活動。"],["四個八拍連做兩次，共幾拍？",["32 拍","64 拍","80 拍"],1,"8 × 4 × 2 = 64 拍。"],["主運動結束後，適合先做什麼？",["慢走，讓呼吸逐漸平穩","立刻做一輪快跳","馬上做大幅度拉筋"],0,"先降低速度，等呼吸逐漸平穩，再做輕柔伸展。"],["伸展時，哪一種感覺最合適？",["拉到明顯疼痛","微微拉緊，但不痛","反覆彈震才有效"],1,"伸展到微拉就好，保持自然呼吸，不要彈震。"],["運動時突然胸痛或頭暈，第一步該做什麼？",["繼續做完這一輪","加快腳步把不適甩掉","立刻停止並請旁人協助"],2,"不要硬撐；若胸痛持續或症狀嚴重，應立即尋求緊急醫療協助。"]];
 const panel=document.getElementById('panel'), feedback=document.getElementById('feedback');
-let i=0, score=0, locked=false;
+const levels=['暖身入門','心肺挑戰','安全收操'];
+const level=n=>n<3?0:n<7?1:2;
+let i=0, score=0, locked=false, audio, timer, beat=0;
+const music=button('♪ 音樂：關',()=>setMusic(!timer),'',panel.parentNode);
+music.setAttribute('aria-pressed','false');
+function setMusic(on){
+ if(timer){clearInterval(timer);timer=null}
+ if(on){
+  try{
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   audio ||= new Audio();
+   audio.resume().catch(()=>setMusic(false));
+   function tick(){
+    if(audio.state!=='running')return;
+    const start=audio.currentTime, o=audio.createOscillator(), g=audio.createGain();
+    o.type='triangle';o.frequency.value=[262,330,392,523,440,392,330,294][beat++%8];
+    g.gain.setValueAtTime(.001,start);g.gain.linearRampToValueAtTime(.055,start+.018);
+    g.gain.exponentialRampToValueAtTime(.001,start+.2);
+    o.connect(g);g.connect(audio.destination);o.start();o.stop(start+.21);
+   }
+   tick();timer=setInterval(tick,280);
+  }catch{}
+ }
+ music.textContent='♪ 音樂：'+(timer?'開':'關');
+ music.setAttribute('aria-pressed',String(Boolean(timer)));
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setMusic(false)});
 function add(tag,txt,parent=panel){const el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
 function button(txt,fn,cls='',parent=panel){const b=add('button',txt,parent);b.type='button';b.className=cls;b.onclick=fn;return b}
 function clear(){panel.replaceChildren();feedback.textContent=''}
 function focus(el){el.tabIndex=-1;el.focus()}
-function start(){i=0;score=0;show()}
+function intro(){clear();const h=add("h2","第 "+(level(i)+1)+" 關｜"+levels[level(i)]);add("p",i===0?"先從暖身觀念開始。":"上一關完成！目前 "+score+" 分。");button("開始這一關",show,"primary");focus(h)}
 function show(){
  clear();locked=false;
  if(i===questions.length){
-  const h=add('h2','挑戰完成：'+score+' / '+(questions.length*points)+' 分');
+  setMusic(false);
+  const h=add('h2','三關完成：'+score+' / '+(questions.length*points)+' 分');
   add('p','答對 '+score/points+' 題，共 '+questions.length+' 題。');
-  button('再玩一次',start,'primary');focus(h);return
+  button('再玩一次',()=>{i=0;score=0;intro()},'primary');focus(h);return
  }
+ add('p','第 '+(level(i)+1)+' / 3 關｜'+levels[level(i)]).className='tag';
  add('p','第 '+(i+1)+' / '+questions.length+' 題・目前 '+score+' 分');
  const progress=add('progress','');progress.max=questions.length;progress.value=i;progress.setAttribute('aria-label','已完成題數');
  const [q,choices,correct,why]=questions[i];
@@ -27,13 +55,14 @@ function show(){
   if(k===correct)score+=points;
   buttons.forEach((b,n)=>{b.disabled=true;if(n===correct){b.className='good';b.textContent+=' ✓ 正解'}else if(n===k){b.className='bad';b.textContent+=' ✗'}});
   feedback.textContent=(k===correct?'答對了！＋'+points+' 分。':'這題沒答對。')+why;
-  button(i===questions.length-1?'看總分':'下一題',()=>{i++;show()},'primary',feedback.parentNode).id='next';
+  const advancing=i===2||i===6;
+  button(i===questions.length-1?'看總分':advancing?'進入下一關':'下一題',()=>{i++;advancing?intro():show()},'primary',feedback.parentNode).id='next';
   document.getElementById('next').focus();
  },'',options));
  focus(heading);
 }
 const originalClear=clear;
 clear=function(){document.getElementById('next')?.remove();originalClear()};
-add('p','10 題三選一，答對一題得 10 分，答完就能看解析。不限時，滿分 100 分。');
-button('開始挑戰',start,'primary');
+add('p','暖身入門 → 心肺挑戰 → 安全收操。共 10 題，每題 10 分，不限時，答完可看解析。');
+button('開始闖關',()=>{if(!timer)setMusic(true);i=0;score=0;intro()},'primary');
 </script></html>
